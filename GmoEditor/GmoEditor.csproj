@@ -1,0 +1,83 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+	  <TargetFramework>net6.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <SignAssembly>False</SignAssembly>
+    <Copyright>© 2023 Pioziomgames</Copyright>
+    <FileVersion>0.0.0.1</FileVersion>
+    <AssemblyVersion>0.0.0.1</AssemblyVersion>
+    <NeutralLanguage>en</NeutralLanguage>
+	<RunPostBuildEvent>Always</RunPostBuildEvent>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="..\.editorconfig" Link=".editorconfig" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="FontAwesome.Sharp" Version="6.3.0" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+    <PackageReference Include="OpenTK" Version="3.3.3" />
+    <PackageReference Include="OpenTK.GLControl" Version="3.3.3" />
+	<PackageReference Include="System.Drawing.Common" Version="8.0.0-preview.2.23128.3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\GJConv\GJ.IO\GJ.IO.csproj" />
+    <ProjectReference Include="..\PiosGmoLibrary\PiosGmoLibrary\PiosGmoLibrary.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Update="Forms\BlindDataEditor.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\TransformWindow.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\StringInput.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\MessageWindow.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\ChunkPicker.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\VertexColorEditor.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\RenderStateEditor.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\DropDownInput.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\YesNoInput.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\Settings.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Properties\Resources.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Update="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+  </ItemGroup>
+
+  <Target Name="PostBuild" AfterTargets="PostBuildEvent">
+    <Exec Command="XCOPY &quot;$(ProjectDir)Resources&quot; &quot;$(TargetDir)Resources\&quot; /E /Y" />
+  </Target>
+
+</Project>

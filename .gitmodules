@@ -1,0 +1,6 @@
+[submodule "GJConv"]
+	path = GJConv
+	url = https://github.com/pionome/GJConv
+[submodule "PiosGmoLibrary"]
+	path = PiosGmoLibrary
+	url = https://github.com/pionome/PiosGmoLibrary
